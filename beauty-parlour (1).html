@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shrushti's Hair & Beauty Salon – Malad East, Mumbai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rose: #C2185B;
+    --gold: #F9A825;
+    --cream: #FDF6F0;
+    --cream-dark: #F5E6DC;
+    --charcoal: #2C2C2C;
+    --muted: #8a6a6a;
+    --whatsapp: #25D366;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  /* ── WHATSAPP FLOATING ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    width: 60px; height: 60px;
+    background: var(--whatsapp);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    text-decoration: none;
+    animation: waPulse 2.5s ease-in-out infinite;
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.12); }
+  .wa-float svg { width: 32px; height: 32px; fill: white; }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+    50%      { box-shadow: 0 6px 36px rgba(37,211,102,0.85); }
+  }
+  .wa-tooltip {
+    position: fixed; bottom: 34px; right: 100px; z-index: 9998;
+    background: #fff; color: var(--charcoal);
+    font-size: 0.82rem; font-weight: 600;
+    padding: 0.45rem 0.9rem; border-radius: 30px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .wa-float:hover + .wa-tooltip { opacity: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253,246,240,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #f0d8cc;
+    padding: 0.85rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--rose); letter-spacing: 0.5px; }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--charcoal); font-size: 0.88rem; letter-spacing: 0.4px; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta { background: var(--rose); color: white !important; padding: 0.48rem 1.2rem; border-radius: 30px; font-weight: 600; }
+  .nav-cta:hover { background: #a01050 !important; }
+  .nav-badge { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); }
+  .nav-badge .dot { width: 8px; height: 8px; background: #4CAF50; border-radius: 50%; animation: blink 1.4s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 5.5rem 4rem 3rem;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 70% 40%, #fce4ec 0%, #FDF6F0 65%);
+  }
+  .petal { position: absolute; border-radius: 50% 0 50% 0; animation: floatPetal linear infinite; }
+  @keyframes floatPetal {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.13; } 90% { opacity: 0.08; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 0.8rem; font-weight: 600; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.1; margin-bottom: 0.6rem; }
+  .hero-title em { color: var(--rose); font-style: italic; }
+  .hero-location { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .hero-desc { font-size: 1rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.8rem; font-weight: 300; max-width: 480px; }
+  .hero-chips { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .chip { background: white; border: 1px solid #f0d0dc; color: var(--rose); font-size: 0.78rem; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--rose); color: white; padding: 0.85rem 2rem; border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: all 0.3s; box-shadow: 0 4px 20px rgba(194,24,91,0.3); }
+  .btn-primary:hover { background: #a01050; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(194,24,91,0.4); }
+  .btn-secondary { border: 2px solid var(--rose); color: var(--rose); padding: 0.85rem 2rem; border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: all 0.3s; }
+  .btn-secondary:hover { background: var(--rose); color: white; }
+  .btn-ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: white; padding: 0.85rem 2rem; border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.4rem; }
+  .btn-ig:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  .hero-right { position: relative; display: flex; align-items: center; justify-content: center; z-index: 1; }
+  .hero-photo-wrap { position: relative; }
+  .hero-photo-main {
+    width: 380px; height: 460px;
+    object-fit: cover;
+    border-radius: 24px 24px 80px 24px;
+    box-shadow: 0 20px 60px rgba(194,24,91,0.2);
+  }
+  .hero-photo-badge {
+    position: absolute; bottom: -20px; left: -30px;
+    background: white; border-radius: 20px; padding: 1rem 1.3rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1); text-align: center;
+    min-width: 120px;
+  }
+  .hero-photo-badge .num { font-size: 1.9rem; font-weight: 700; color: var(--rose); font-family:'Playfair Display',serif; }
+  .hero-photo-badge .lbl { font-size: 0.68rem; color: var(--muted); letter-spacing:1px; text-transform:uppercase; }
+  .hero-photo-badge2 {
+    position: absolute; top: 20px; right: -25px;
+    background: var(--rose); border-radius: 16px; padding: 0.8rem 1rem;
+    box-shadow: 0 8px 24px rgba(194,24,91,0.35); text-align:center; color:white;
+  }
+  .hero-photo-badge2 .num { font-size: 1.4rem; font-weight:700; }
+  .hero-photo-badge2 .lbl { font-size:0.68rem; letter-spacing:1px; text-transform:uppercase; opacity:0.85; }
+
+  /* ── MARQUEE ── */
+  .marquee-section { background: var(--rose); padding: 0.85rem 0; overflow: hidden; }
+  .marquee-track { display:flex; gap:2.5rem; animation: marqueeScroll 22s linear infinite; white-space:nowrap; }
+  @keyframes marqueeScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .marquee-item { color:rgba(255,255,255,0.85); font-size:0.82rem; letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+  .marquee-dot { color:var(--gold); }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 5rem 4rem; }
+  .section-label { font-size:0.73rem; letter-spacing:3px; text-transform:uppercase; color:var(--rose); font-weight:600; margin-bottom:0.5rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); color:var(--charcoal); margin-bottom:1rem; }
+  .section-title em { color:var(--rose); font-style:italic; }
+  .section-desc { color:var(--muted); font-size:0.97rem; line-height:1.8; max-width:520px; font-weight:300; }
+
+  /* ── PHOTO GALLERY ── */
+  .gallery { background: white; }
+  .gallery-header { text-align:center; margin-bottom:2.5rem; }
+  .gallery-header .section-desc { margin:0 auto; }
+  .gallery-grid {
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: 220px 220px;
+    gap:1rem;
+    max-width:1100px; margin:0 auto 1.5rem;
+  }
+  .gphoto {
+    border-radius:16px; overflow:hidden; position:relative;
+    background:#f0d8e8;
+  }
+  .gphoto img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; display:block; }
+  .gphoto:hover img { transform:scale(1.06); }
+  .gphoto.tall { grid-row:span 2; }
+  .gphoto-label {
+    position:absolute; bottom:0; left:0; right:0;
+    background:linear-gradient(transparent,rgba(44,44,44,0.75));
+    color:white; font-size:0.8rem; font-weight:600;
+    padding:1.5rem 0.8rem 0.7rem; letter-spacing:0.5px;
+    opacity:0; transition:opacity 0.3s;
+  }
+  .gphoto:hover .gphoto-label { opacity:1; }
+  .gallery-ig-cta { text-align:center; margin-top:1.5rem; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--cream-dark); }
+  .services-header { text-align:center; margin-bottom:2.5rem; }
+  .services-header .section-desc { margin:0 auto; }
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1.3rem; max-width:1100px; margin:0 auto; }
+  .service-card { background:white; border-radius:20px; padding:1.8rem; transition:all 0.3s; border:2px solid transparent; }
+  .service-card:hover { border-color:var(--rose); transform:translateY(-5px); box-shadow:0 12px 35px rgba(194,24,91,0.1); }
+  .service-icon { font-size:2.2rem; margin-bottom:0.8rem; }
+  .service-name { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:0.4rem; }
+  .service-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.8rem; }
+  .stag { background:var(--cream); color:var(--muted); font-size:0.72rem; padding:0.2rem 0.6rem; border-radius:20px; }
+  .service-price { color:var(--rose); font-weight:700; font-size:0.95rem; }
+
+  /* ── WHY US ── */
+  .why-us { background:white; }
+  .why-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; max-width:1100px; margin:0 auto; }
+  .why-visual { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .why-stat { background:var(--cream); border-radius:20px; padding:1.5rem; text-align:center; box-shadow:0 4px 16px rgba(0,0,0,0.04); }
+  .why-stat .big { font-size:2rem; font-weight:700; color:var(--rose); font-family:'Playfair Display',serif; }
+  .why-stat .small { font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-top:0.2rem; }
+  .why-stat.featured { background:var(--rose); }
+  .why-stat.featured .big, .why-stat.featured .small { color:white; }
+  .why-points { list-style:none; margin-top:2rem; }
+  .why-points li { display:flex; align-items:flex-start; gap:0.9rem; margin-bottom:1rem; font-size:0.93rem; line-height:1.5; }
+  .why-points li::before { content:'✦'; color:var(--gold); font-size:0.75rem; flex-shrink:0; margin-top:0.2rem; }
+
+  /* ── APPOINTMENT FORM ── */
+  .appointment { background: linear-gradient(135deg, #fce4ec 0%, #FDF6F0 100%); }
+  .appt-inner { display:grid; grid-template-columns:1fr 1.3fr; gap:4rem; align-items:start; max-width:1100px; margin:0 auto; }
+  .appt-info h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--charcoal); margin-bottom:1rem; }
+  .appt-info p { color:var(--muted); line-height:1.7; font-size:0.93rem; margin-bottom:1.5rem; }
+  .appt-contact-item { display:flex; align-items:center; gap:0.8rem; margin-bottom:0.9rem; font-size:0.9rem; color:var(--charcoal); }
+  .appt-contact-item a { color:var(--charcoal); text-decoration:none; transition:color 0.2s; }
+  .appt-contact-item a:hover { color:var(--rose); }
+  .appt-icon { width:38px; height:38px; background:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; box-shadow:0 2px 10px rgba(0,0,0,0.08); flex-shrink:0; }
+  .appt-form { background:white; border-radius:24px; padding:2.5rem; box-shadow:0 8px 40px rgba(194,24,91,0.08); }
+  .appt-form h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--charcoal); margin-bottom:1.8rem; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1rem; }
+  .form-group label { font-size:0.8rem; font-weight:600; color:var(--muted); letter-spacing:0.5px; text-transform:uppercase; }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1.5px solid #f0d0dc;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.92rem;
+    color: var(--charcoal);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(194,24,91,0.08);
+    background: white;
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit {
+    width: 100%; background: var(--rose); color: white;
+    border: none; padding: 1rem; border-radius: 40px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: all 0.3s; font-family: 'Lato', sans-serif;
+    box-shadow: 0 4px 20px rgba(194,24,91,0.3);
+  }
+  .form-submit:hover { background: #a01050; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(194,24,91,0.4); }
+  .form-note { text-align:center; font-size:0.78rem; color:var(--muted); margin-top:0.8rem; }
+  #form-success { display:none; text-align:center; padding:2rem; }
+  #form-success .big-check { font-size:3.5rem; margin-bottom:0.8rem; }
+  #form-success h4 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--rose); margin-bottom:0.5rem; }
+  #form-success p { color:var(--muted); font-size:0.92rem; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background:var(--cream-dark); }
+  .testimonials-header { text-align:center; margin-bottom:2.5rem; }
+  .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.3rem; max-width:1100px; margin:0 auto; }
+  .testimonial-card { background:white; border-radius:20px; padding:1.8rem; box-shadow:0 4px 16px rgba(0,0,0,0.05); position:relative; }
+  .testimonial-card::before { content:'"'; font-family:'Playfair Display',serif; font-size:5rem; color:var(--rose); opacity:0.1; position:absolute; top:0.3rem; left:1.2rem; line-height:1; }
+  .stars { color:var(--gold); font-size:0.85rem; margin-bottom:0.8rem; }
+  .testimonial-text { font-size:0.9rem; color:var(--charcoal); line-height:1.7; margin-bottom:1.2rem; }
+  .testimonial-name { font-weight:700; font-size:0.88rem; color:var(--rose); }
+  .testimonial-sub { font-size:0.78rem; color:var(--muted); }
+
+  /* ── MAP ── */
+  .map-section { background: white; padding: 0; }
+  .map-section-inner { max-width:1100px; margin:0 auto; padding:5rem 4rem; }
+  .map-header { text-align:center; margin-bottom:2.5rem; }
+  .map-header .section-desc { margin:0 auto; }
+  .map-container { border-radius:24px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.1); margin-bottom:1.5rem; }
+  .map-container iframe { display:block; width:100%; height:420px; border:none; }
+  .map-info-bar { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+  .map-info-chip { background:var(--cream); border-radius:40px; padding:0.6rem 1.3rem; font-size:0.85rem; color:var(--charcoal); display:flex; align-items:center; gap:0.5rem; font-weight:600; text-decoration:none; transition:all 0.3s; border:2px solid transparent; }
+  .map-info-chip:hover { border-color:var(--rose); color:var(--rose); }
+
+  /* ── BOOKING CTA ── */
+  .booking { background:var(--rose); text-align:center; padding:5rem 2rem; }
+  .booking h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.8rem); color:white; margin-bottom:0.8rem; }
+  .booking p { color:rgba(255,255,255,0.8); font-size:1rem; margin-bottom:2rem; font-weight:300; }
+  .booking-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn-white { background:white; color:var(--rose); padding:0.9rem 2rem; border-radius:40px; text-decoration:none; font-weight:700; font-size:0.95rem; transition:all 0.3s; box-shadow:0 4px 16px rgba(0,0,0,0.12); }
+  .btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.18); }
+  .btn-wa-cta { background:var(--whatsapp); color:white; padding:0.9rem 2rem; border-radius:40px; text-decoration:none; font-weight:700; font-size:0.95rem; transition:all 0.3s; box-shadow:0 4px 16px rgba(37,211,102,0.3); display:inline-flex; align-items:center; gap:0.5rem; }
+  .btn-wa-cta:hover { transform:translateY(-2px); background:#1ebe5d; }
+
+  /* ── FOOTER ── */
+  footer { background:var(--charcoal); color:rgba(255,255,255,0.65); padding:3rem 4rem; }
+  .footer-inner { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:2rem; max-width:1100px; margin:0 auto 2rem; }
+  .footer-brand .logo { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--gold); display:block; margin-bottom:0.6rem; }
+  .footer-brand .logo span { font-style:italic; }
+  .footer-brand p { font-size:0.83rem; line-height:1.6; }
+  .footer-col h4 { color:white; font-size:0.82rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.9rem; }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:0.45rem; }
+  .footer-col ul li a { color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.85rem; transition:color 0.3s; }
+  .footer-col ul li a:hover { color:var(--gold); }
+  .social-links { display:flex; gap:0.7rem; margin-top:1rem; }
+  .social-link { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:0.95rem; transition:background 0.3s; text-decoration:none; }
+  .social-link:hover { background:var(--rose); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.1); padding-top:1.3rem; text-align:center; font-size:0.78rem; color:rgba(255,255,255,0.35); max-width:1100px; margin:0 auto; }
+
+  /* ── MOBILE ── */
+  @media(max-width:900px){
+    nav { padding:0.85rem 1.2rem; }
+    .nav-links { display:none; }
+    .hero { grid-template-columns:1fr; padding:5rem 1.5rem 3rem; }
+    .hero-right { margin-top:2.5rem; }
+    .hero-photo-main { width:280px; height:340px; }
+    .hero-photo-badge2 { right:-10px; }
+    section { padding:3rem 1.5rem; }
+    .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .gphoto.tall { grid-row:span 1; }
+    .why-inner, .appt-inner { grid-template-columns:1fr; gap:2.5rem; }
+    .form-row { grid-template-columns:1fr; }
+    .map-section-inner { padding:3rem 1.5rem; }
+    .footer-inner { grid-template-columns:1fr 1fr; }
+    footer { padding:2rem 1.5rem; }
+    .wa-float { bottom:20px; right:20px; width:54px; height:54px; }
+    .wa-tooltip { right:85px; bottom:26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ WHATSAPP FLOATING BUTTON ═══ -->
+<a href="https://wa.me/918080180883?text=Hi%20Shrushti's%20Salon!%20I%20want%20to%20book%20an%20appointment%20🌸" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+<div class="wa-tooltip">WhatsApp pe Book Karein!</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo">Shrushti's <span>Salon</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#appointment">Appointment</a></li>
+    <li><a href="#location">Location</a></li>
+    <li class="nav-badge"><span class="dot"></span> Open until 8:30 PM</li>
+    <li><a href="#appointment" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="petal" style="width:55px;height:55px;background:#C2185B;left:8%;animation-duration:9s;animation-delay:0s;opacity:0.1;"></div>
+  <div class="petal" style="width:38px;height:38px;background:#F9A825;left:22%;animation-duration:12s;animation-delay:3s;opacity:0.1;"></div>
+  <div class="petal" style="width:45px;height:45px;background:#e91e8c;left:55%;animation-duration:10s;animation-delay:5s;opacity:0.08;"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Women-Only Salon · Malad East, Mumbai ✦</p>
+    <h1 class="hero-title">Shrushti's Hair<br>&amp; <em>Beauty Salon</em></h1>
+    <p class="hero-location">📍 Vrindavan Society, Raheja Township, Malad East</p>
+    <p class="hero-desc">Mumbai ke Malad East mein ek premium women-only salon — jahan hair, skin, aur bridal services milti hain ek comfortable aur hygienic environment mein.</p>
+    <div class="hero-chips">
+      <span class="chip">⭐ 4.8 Rated</span>
+      <span class="chip">💁‍♀️ Women Only</span>
+      <span class="chip">🕐 Open till 8:30 PM</span>
+      <span class="chip">🌿 Premium Brands</span>
+    </div>
+    <div class="hero-buttons">
+      <a href="#appointment" class="btn-primary">Appointment Book Karein</a>
+      <a href="https://www.instagram.com/shrushtis_salon/" target="_blank" class="btn-ig">
+        <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img class="hero-photo-main"
+        src="https://images.unsplash.com/photo-1560066984-138daaa7f7d2?w=760&q=80"
+        alt="Shrushti's Salon interior" loading="eager">
+      <div class="hero-photo-badge">
+        <div class="num">4.8⭐</div>
+        <div class="lbl">Google Rating</div>
+      </div>
+      <div class="hero-photo-badge2">
+        <div class="num">500+</div>
+        <div class="lbl">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Balayage</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Bridal Makeup</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Keratin Treatment</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Hydra Facial</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Gel Nail Extensions</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Ombré Color</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Body Polishing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Nanoplastia</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Balayage</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Bridal Makeup</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Keratin Treatment</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Hydra Facial</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Gel Nail Extensions</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Ombré Color</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Body Polishing</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Nanoplastia</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- ═══ PHOTO GALLERY ═══ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <p class="section-label">Hamara Kaam</p>
+    <h2 class="section-title">Real <em>Transformations</em></h2>
+    <p class="section-desc">Hamare salon mein ki gayi actual services ki jhalak — before &amp; after, bridal looks, hair color aur nail art.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gphoto tall">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Bridal Makeup">
+      <div class="gphoto-label">Bridal Makeup</div>
+    </div>
+    <div class="gphoto">
+      <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80" alt="Hair Color Balayage">
+      <div class="gphoto-label">Balayage & Color</div>
+    </div>
+    <div class="gphoto">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Facial Treatment">
+      <div class="gphoto-label">Hydra Facial</div>
+    </div>
+    <div class="gphoto tall">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Nail Art">
+      <div class="gphoto-label">Gel Nail Extensions</div>
+    </div>
+    <div class="gphoto">
+      <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80" alt="Keratin Hair Treatment">
+      <div class="gphoto-label">Keratin Treatment</div>
+    </div>
+    <div class="gphoto">
+      <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=600&q=80" alt="Hair Styling">
+      <div class="gphoto-label">Hair Styling</div>
+    </div>
+    <div class="gphoto">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Salon Interior">
+      <div class="gphoto-label">Salon Ambience</div>
+    </div>
+  </div>
+  <div class="gallery-ig-cta">
+    <a href="https://www.instagram.com/shrushtis_salon/" target="_blank" class="btn-ig">
+      <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Aur Photos Instagram pe Dekhein
+    </a>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" id="services">
+  <div class="services-header">
+    <p class="section-label">Hamari Services</p>
+    <h2 class="section-title">Kya Chahiye <em>Aapko?</em></h2>
+    <p class="section-desc">Lotus, O3+, Blossom Kochhar jaise premium brands ke saath professional beauty services.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💇‍♀️</div>
+      <h3 class="service-name">Hair Color & Styling</h3>
+      <div class="service-tags">
+        <span class="stag">Balayage</span><span class="stag">Ombré</span><span class="stag">Highlights</span><span class="stag">Root Touch-up</span>
+      </div>
+      <div class="service-price">₹799 se shuru</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3 class="service-name">Hair Treatments</h3>
+      <div class="service-tags">
+        <span class="stag">Keratin</span><span class="stag">Nanoplastia</span><span class="stag">Protein</span><span class="stag">Hair Spa</span>
+      </div>
+      <div class="service-price">₹1,499 se shuru</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💆‍♀️</div>
+      <h3 class="service-name">Facials & Skin</h3>
+      <div class="service-tags">
+        <span class="stag">Hydra Facial</span><span class="stag">O3+</span><span class="stag">Lotus</span><span class="stag">Gold Facial</span>
+      </div>
+      <div class="service-price">₹599 se shuru</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👰</div>
+      <h3 class="service-name">Bridal Package</h3>
+      <div class="service-tags">
+        <span class="stag">Bridal Makeup</span><span class="stag">Trial</span><span class="stag">Mehendi</span><span class="stag">Hairstyle</span>
+      </div>
+      <div class="service-price">₹5,999 se shuru</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <h3 class="service-name">Nail Extensions</h3>
+      <div class="service-tags">
+        <span class="stag">Gel Nails</span><span class="stag">Nail Art</span><span class="stag">Manicure</span><span class="stag">Pedicure</span>
+      </div>
+      <div class="service-price">₹399 se shuru</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <h3 class="service-name">Waxing & Body</h3>
+      <div class="service-tags">
+        <span class="stag">Full Body Wax</span><span class="stag">Threading</span><span class="stag">Body Polish</span>
+      </div>
+      <div class="service-price">₹149 se shuru</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="why-us" id="about">
+  <div class="why-inner">
+    <div>
+      <p class="section-label">Kyun Chunein Hume?</p>
+      <h2 class="section-title">Aapki Care, <em>Hamara Farz</em></h2>
+      <p class="section-desc">Sirf ek salon nahi — Shrushti's ek safe, welcoming jagah hai jahan aap truly relaxed feel karti hain.</p>
+      <ul class="why-points">
+        <li>Women-only salon — 100% private &amp; comfortable environment</li>
+        <li>Premium brands: Lotus, O3+, Sara, Blossom Kochhar, VLCC</li>
+        <li>AC salon, modern chairs, complimentary beverages</li>
+        <li>Staff speaks English, Hindi &amp; Marathi</li>
+        <li>Strict hygiene: sanitization, masks &amp; temperature checks</li>
+        <li>Digital gift cards &amp; female stylist preference available</li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="why-stat featured"><div class="big">4.8⭐</div><div class="small">Google Rating</div></div>
+      <div class="why-stat"><div class="big">500+</div><div class="small">Happy Clients</div></div>
+      <div class="why-stat"><div class="big">50+</div><div class="small">Services</div></div>
+      <div class="why-stat"><div class="big">👩‍🎨</div><div class="small">Women Only</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APPOINTMENT FORM ═══ -->
+<section class="appointment" id="appointment">
+  <div class="appt-inner">
+    <div class="appt-info">
+      <p class="section-label">Online Booking</p>
+      <h2 class="section-title">Appointment <em>Book Karein</em></h2>
+      <p class="section-desc">Form bharo ya seedha WhatsApp/call karo — hum 1 ghante mein confirm karenge!</p>
+      <br>
+      <div class="appt-contact-item">
+        <div class="appt-icon">📞</div>
+        <a href="tel:+918080180883">080801 80883</a>
+      </div>
+      <div class="appt-contact-item">
+        <div class="appt-icon">💬</div>
+        <a href="https://wa.me/918080180883?text=Hi%20Shrushti's!%20I%20want%20to%20book%20an%20appointment." target="_blank">WhatsApp pe Message Karein</a>
+      </div>
+      <div class="appt-contact-item">
+        <div class="appt-icon">📍</div>
+        <span>Shop No. 4, Vrindavan 1-C CHS, near Mangal Sai Dham, Malad East</span>
+      </div>
+      <div class="appt-contact-item">
+        <div class="appt-icon">🕐</div>
+        <span>Monday – Sunday: 9:00 AM – 8:30 PM</span>
+      </div>
+      <div class="appt-contact-item">
+        <div class="appt-icon">📸</div>
+        <a href="https://www.instagram.com/shrushtis_salon/" target="_blank">@shrushtis_salon</a>
+      </div>
+    </div>
+
+    <div class="appt-form">
+      <div id="form-fields">
+        <h3>Appointment Form 🌸</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aapka Naam *</label>
+            <input type="text" id="f-name" placeholder="Priya Sharma" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="f-phone" placeholder="98765 43210" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pasandida Date *</label>
+            <input type="date" id="f-date" required>
+          </div>
+          <div class="form-group">
+            <label>Pasandida Time *</label>
+            <select id="f-time">
+              <option value="">-- Select Time --</option>
+              <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+              <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+              <option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+              <option>6:00 PM</option><option>7:00 PM</option><option>7:30 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Chunein *</label>
+          <select id="f-service">
+            <option value="">-- Konsi Service Chahiye? --</option>
+            <option>Hair Color / Balayage / Ombré</option>
+            <option>Keratin / Nanoplastia Treatment</option>
+            <option>Haircut & Styling</option>
+            <option>Hydra / Gold / O3+ Facial</option>
+            <option>Bridal Makeup Package</option>
+            <option>Gel Nail Extensions / Nail Art</option>
+            <option>Waxing / Threading</option>
+            <option>Body Polishing</option>
+            <option>Full Makeover / Party Look</option>
+            <option>Other (batayein niche)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Kuch aur batana hai? (Optional)</label>
+          <textarea id="f-note" placeholder="Jaise: bridal package ke baare mein jaanna hai, ya koi specific product preference hai..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Appointment Book Karein 🌸</button>
+        <p class="form-note">✅ Walk-ins bhi welcome hain · 📱 WhatsApp confirmation milegi</p>
+      </div>
+      <div id="form-success">
+        <div class="big-check">🎉</div>
+        <h4>Appointment Request Bhej Diya!</h4>
+        <p>Shrushti's team aapko jald hi WhatsApp ya phone pe confirm karegi.<br><br>📞 <strong>080801 80883</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials" id="reviews">
+  <div class="testimonials-header">
+    <p class="section-label">Customer Reviews</p>
+    <h2 class="section-title">Unke <em>Shabd</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Bridal makeup bilkul waise hi bana jaise maine socha tha. Sara din makeup perfect raha. Shrushti ji bahut experienced hain aur har detail pe dhyan deti hain!</p>
+      <div class="testimonial-name">Pooja Mehta</div>
+      <div class="testimonial-sub">Bridal Package Client · Malad</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Balayage ekdum stunning aaya! Bahut baar try kiya tha alag salons mein, lekin Shrushti's ne best result diya. Salon bhi bahut clean aur AC hai — bilkul comfortable.</p>
+      <div class="testimonial-name">Anjali Patil</div>
+      <div class="testimonial-sub">Hair Color Client · Raheja Township</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Hydra facial ke baad glow was unreal! Women-only hone ki wajah se bahut zyada comfortable feel hota hai. Har month aati hoon aur kabhi disappointed nahi hui.</p>
+      <div class="testimonial-name">Sunita Rao</div>
+      <div class="testimonial-sub">Regular Client · Dindoshi</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GOOGLE MAP ═══ -->
+<div class="map-section" id="location">
+  <div class="map-section-inner">
+    <div class="map-header">
+      <p class="section-label">Hamare Paas Aayein</p>
+      <h2 class="section-title">Hum Kahan <em>Hain?</em></h2>
+      <p class="section-desc">Shop No. 4, Vrindavan 1-C CHS Ltd, near Mangal Sai Dham Temple, Malad East, Mumbai 400097</p>
+    </div>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.2!2d72.8697!3d19.1876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b7a4b4b4b4b4%3A0x1234!2sShrushti's+Hair+and+Beauty+Salon%2C+Malad+East%2C+Mumbai!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Shrushti's Salon Location - Malad East Mumbai">
+      </iframe>
+    </div>
+    <div class="map-info-bar">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=SHRUSHTI%27S+Hair+and+Beauty+Salon%2C+Shop+no.+4%2C+Vrindavan+1+-+C+CHS+Ltd%2C+near+Mangal+Sai+Dham+Temple%2C+Vrindavan+Society%2C+Shantivan+Society%2C+Raheja+Twp%2C+Malad+East%2C+Mumbai%2C+Maharashtra+400097%2C+India" target="_blank" class="map-info-chip">🗺️ Directions Lein</a>
+      <a href="tel:+918080180883" class="map-info-chip">📞 080801 80883</a>
+      <span class="map-info-chip">🕐 Mon–Sun: 9 AM – 8:30 PM</span>
+      <span class="map-info-chip">🚇 Near Malad East Station</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BOOKING CTA ═══ -->
+<section class="booking">
+  <h2>Abhi Appointment Book Karein! 🌸</h2>
+  <p>Kal ka wait kyun? Call karein, WhatsApp karein ya form bharein — hum ready hain!</p>
+  <div class="booking-btns">
+    <a href="tel:+918080180883" class="btn-white">📞 Call Karein</a>
+    <a href="https://wa.me/918080180883?text=Hi%20Shrushti's!%20I%20want%20to%20book%20an%20appointment." target="_blank" class="btn-wa-cta">
+      <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Karein
+    </a>
+    <a href="#appointment" class="btn-white">📝 Form Bharein</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">Shrushti's <span>Salon</span></span>
+      <p>Mumbai ke Malad East mein ek trusted women-only beauty salon. Premium services, comfortable ambience, aur caring staff.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/shrushtis_salon/" target="_blank" class="social-link" title="Instagram">📸</a>
+        <a href="https://wa.me/918080180883" target="_blank" class="social-link" title="WhatsApp">💬</a>
+        <a href="tel:+918080180883" class="social-link" title="Call">📞</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Hair Color & Balayage</a></li>
+        <li><a href="#services">Keratin / Nanoplastia</a></li>
+        <li><a href="#services">Facials & Skin</a></li>
+        <li><a href="#services">Bridal Package</a></li>
+        <li><a href="#services">Nail Extensions</a></li>
+        <li><a href="#services">Waxing & Body</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="https://www.instagram.com/shrushtis_salon/" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact & Timing</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps/dir/?api=1&destination=SHRUSHTI%27S+Hair+and+Beauty+Salon%2C+Shop+no.+4%2C+Vrindavan+1+-+C+CHS+Ltd%2C+near+Mangal+Sai+Dham+Temple%2C+Malad+East%2C+Mumbai" target="_blank">📍 Shop No.4, Vrindavan 1-C CHS, Malad East</a></li>
+        <li><a href="tel:+918080180883">📞 080801 80883</a></li>
+        <li><a href="https://wa.me/918080180883" target="_blank">💬 WhatsApp</a></li>
+        <li><a href="#">🕐 Mon–Sun: 9 AM – 8:30 PM</a></li>
+        <li><a href="#">💁‍♀️ Women Only Salon</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Shrushti's Hair and Beauty Salon, Malad East, Mumbai. Made with 💕</p>
+  </div>
+</footer>
+
+<script>
+  // Set min date for appointment to today
+  const dateInput = document.getElementById('f-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+
+  function submitForm() {
+    const name    = document.getElementById('f-name').value.trim();
+    const phone   = document.getElementById('f-phone').value.trim();
+    const date    = document.getElementById('f-date').value;
+    const time    = document.getElementById('f-time').value;
+    const service = document.getElementById('f-service').value;
+
+    if (!name || !phone || !date || !time || !service) {
+      alert('Kripya sabhi zaroori fields bharen (*)');
+      return;
+    }
+
+    const note = document.getElementById('f-note').value.trim();
+    const msg = `Hi Shrushti's Salon! 🌸%0A%0AMera appointment book karna hai:%0A*Naam:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Date:* ${encodeURIComponent(date)}%0A*Time:* ${encodeURIComponent(time)}%0A*Service:* ${encodeURIComponent(service)}${note ? '%0A*Note:* ' + encodeURIComponent(note) : ''}`;
+
+    window.open(`https://wa.me/918080180883?text=${msg}`, '_blank');
+
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
